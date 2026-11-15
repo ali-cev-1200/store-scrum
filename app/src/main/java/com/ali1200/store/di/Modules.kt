@@ -16,6 +16,7 @@ import com.ali1200.store.ui.features.cart.CategoryViewModel
 import com.ali1200.store.ui.features.category.CartViewModel
 import com.ali1200.store.ui.features.main.MainViewModel
 import com.ali1200.store.ui.features.product.ProductViewModel
+import com.ali1200.store.ui.features.profile.ProfileViewModel
 import com.ali1200.store.ui.features.signIn.SignInViewModel
 import com.ali1200.store.ui.features.signUp.SignUpViewModel
 import org.koin.android.ext.koin.androidContext
@@ -34,7 +35,8 @@ val myModules = module {
     single<CommentRepository> { CommentRepositoryImpl(get()) }
     single<CartRepository> { CartRepositoryImpl(get() , get()) }
 
-    viewModel { CategoryViewModel(get()) }
+ viewModel { CategoryViewModel(get()) }
+    viewModel { ProfileViewModel(get()) }
     viewModel { ProductViewModel(get(), get(), get()) }
     viewModel { SignUpViewModel(get()) }
     viewModel { SignInViewModel(get()) }

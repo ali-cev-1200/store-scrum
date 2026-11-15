@@ -38,6 +38,7 @@ import dev.burnoo.cokoin.navigation.getNavController
 import dev.burnoo.cokoin.navigation.getNavViewModel
 import com.ali1200.store.R
 import com.ali1200.store.model.data.Product
+import com.ali1200.store.ui.features.profile.AddUserLocationDataDialog
 import com.ali1200.store.ui.theme.Blue
 import com.ali1200.store.ui.theme.PriceBackground
 import com.ali1200.store.ui.theme.Shapes
@@ -89,8 +90,80 @@ fun CartScreen() {
 
 
         PurchaseAll(totalPrice = viewModel.totalPrice.value.toString()) {
-            // order submission and payment are planned for sprint 8
-            Toast.makeText(context, "purchase is coming soon...", Toast.LENGTH_SHORT).show()
+
+            if (viewModel.productList.value.isNotEmpty()) {
+
+                val locationData = viewModel.getUserLocation()
+                if (locationData.first == "click to add" || locationData.second == "click to add") {
+                    getDataDialogState.value = true
+                } else {
+
+
+                    viewModel.purchaseAll(locationData.first, locationData.second) { success, link ->
+
+                        if (success) {
+
+                            Toast.makeText(context, "Pay using zarinPal...", Toast.LENGTH_SHORT)
+                                .show()
+
+                            viewModel.setPaymentStatus(PAYMENT_PENDING)
+
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+                            context.startActivity(intent)
+
+                        } else {
+                            Toast.makeText(context, "problem in payment...", Toast.LENGTH_SHORT)
+                                .show()
+                        }
+
+                    }
+
+                }
+
+
+            } else {
+                Toast.makeText(context, "please add some products first...", Toast.LENGTH_SHORT).show()
+            }
+
+        }
+
+        if (getDataDialogState.value) {
+
+            AddUserLocationDataDialog(
+                showSaveLocation = true,
+                onDismiss = { getDataDialogState.value = false },
+                onSubmitClicked = { address, postalCode, isChecked ->
+
+                    if(NetworkChecker(context).isInternetConnected) {
+
+                        if(isChecked) {
+                            viewModel.setUserLocation(address , postalCode)
+                        }
+
+                        // pardakht ->
+                        viewModel.purchaseAll(address, postalCode) { success, link ->
+
+                            if (success) {
+
+                                Toast.makeText(context, "Pay using zarinPal...", Toast.LENGTH_SHORT).show()
+
+                                viewModel.setPaymentStatus(PAYMENT_PENDING)
+
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+                                context.startActivity(intent)
+
+                            } else {
+                                Toast.makeText(context, "problem in payment...", Toast.LENGTH_SHORT).show()
+                            }
+
+                        }
+
+
+                    } else {
+                        Toast.makeText(context, "please connect to internet first...", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            )
         }
     }
 }
