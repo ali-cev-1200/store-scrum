@@ -30,6 +30,27 @@ interface ApiService {
     @GET("getSliderPics")
     suspend fun getAllAds(): AdsResponse
 
+    @POST("getComments")
+    suspend fun getAllComments(@Body jsonObject: JsonObject): CommentResponse
+
+    @POST("addNewComment")
+    suspend fun addNewComment(@Body jsonObject: JsonObject): AddNewCommentResponse
+
+    @POST("addToCart")
+    suspend fun addProductToCart(@Body jsonObject: JsonObject): CartResponse
+
+    @GET("getUserCart")
+    suspend fun getUserCart(): UserCartInfo
+
+    @POST("removeFromCart")
+    suspend fun removeFromCart(@Body jsonObject: JsonObject): CartResponse
+
+    @POST("submitOrder")
+    suspend fun submitOrder(@Body jsonObject: JsonObject): SubmitOrder
+
+    @POST("checkout")
+    suspend fun checkOut(@Body jsonObject: JsonObject) :CheckOut
+
 }
 
 object ApiConfig {

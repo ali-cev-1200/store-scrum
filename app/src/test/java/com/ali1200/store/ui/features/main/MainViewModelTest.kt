@@ -3,6 +3,7 @@ package com.ali1200.store.ui.features.main
 import com.ali1200.store.fakes.MainDispatcherRule
 import com.ali1200.store.fakes.fakeProduct
 import com.ali1200.store.model.data.Ads
+import com.ali1200.store.model.repository.cart.CartRepository
 import com.ali1200.store.model.repository.product.ProductRepository
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -22,10 +23,12 @@ class MainViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private lateinit var productRepository: ProductRepository
+    private lateinit var cartRepository: CartRepository
 
     @Before
     fun setUp() {
         productRepository = mockk()
+        cartRepository = mockk()
     }
 
     @Test
@@ -35,7 +38,7 @@ class MainViewModelTest {
         coEvery { productRepository.getAllProducts(true) } returns products
         coEvery { productRepository.getAllAds(true) } returns ads
 
-        val viewModel = MainViewModel(productRepository, true)
+        val viewModel = MainViewModel(productRepository, cartRepository, true)
         advanceUntilIdle()
 
         assertEquals(products, viewModel.dataProducts.value)
@@ -43,4 +46,16 @@ class MainViewModelTest {
         assertFalse(viewModel.showProgressBar.value)
     }
 
+    @Test
+    fun loadBadgeNumber_showsCartSize() = runTest {
+        coEvery { productRepository.getAllProducts(any()) } returns listOf()
+        coEvery { productRepository.getAllAds(any()) } returns listOf()
+        coEvery { cartRepository.getCartSize() } returns 3
+
+        val viewModel = MainViewModel(productRepository, cartRepository, false)
+        viewModel.loadBadgeNumber()
+        advanceUntilIdle()
+
+        assertEquals(3, viewModel.badgeNumber.value)
+    }
 }

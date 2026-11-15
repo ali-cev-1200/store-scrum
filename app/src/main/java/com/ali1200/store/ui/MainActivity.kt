@@ -27,8 +27,10 @@ import com.ali1200.store.model.repository.user.UserRepository
 import org.koin.android.ext.koin.androidContext
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.ali1200.store.util.KEY_PRODUCT_ARG
 import com.ali1200.store.util.KEY_CATEGORY_ARG
 import com.ali1200.store.ui.features.main.MainScreen
+import com.ali1200.store.ui.features.product.ProductScreen
 import com.ali1200.store.ui.features.cart.CategoryScreen
 import com.ali1200.store.ui.features.signUp.SignUpScreen
 import com.ali1200.store.ui.features.signIn.SignInScreen
@@ -88,8 +90,15 @@ fun DuniBazaarUi() {
 
         }
 
-        composable(MyScreens.ProductScreen.route + "/{productId}") {
-            NotReadyScreen("Product")
+        composable(
+            route = MyScreens.ProductScreen.route + "/" + "{$KEY_PRODUCT_ARG}",
+            arguments = listOf(navArgument(KEY_PRODUCT_ARG) {
+                type = NavType.StringType
+            })
+        ) {
+
+            ProductScreen(it.arguments!!.getString(KEY_PRODUCT_ARG, "null"))
+
         }
 
         composable(

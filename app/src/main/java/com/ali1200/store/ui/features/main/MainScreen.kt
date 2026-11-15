@@ -66,6 +66,10 @@ fun MainScreen() {
         getNavViewModel<MainViewModel>(parameters = { parametersOf(NetworkChecker(context).isInternetConnected) })
     val navigation = getNavController()
 
+    if (NetworkChecker(context).isInternetConnected) {
+        viewModel.loadBadgeNumber()
+    }
+
     Box {
 
         Column(

@@ -2,6 +2,7 @@ package com.ali1200.store.util
 
 import com.ali1200.store.R
 import com.ali1200.store.model.data.Product
+import com.ali1200.store.ui.features.product.ProductDesign
 
 const val KEY_PRODUCT_ARG = "productId"
 const val KEY_CATEGORY_ARG = "categoryName"
