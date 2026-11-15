@@ -33,6 +33,7 @@ import dev.burnoo.cokoin.navigation.getNavController
 import dev.burnoo.cokoin.navigation.getNavViewModel
 import com.ali1200.store.R
 import com.ali1200.store.model.data.Ads
+import com.ali1200.store.model.data.CheckOut
 import com.ali1200.store.model.data.Product
 import com.ali1200.store.ui.theme.*
 import com.ali1200.store.util.*
@@ -68,6 +69,12 @@ fun MainScreen() {
 
     if (NetworkChecker(context).isInternetConnected) {
         viewModel.loadBadgeNumber()
+    }
+
+    if (viewModel.getPaymentStatus() == PAYMENT_PENDING) {
+        if (NetworkChecker(context).isInternetConnected) {
+            viewModel.getCheckoutData()
+        }
     }
 
     Box {
@@ -117,8 +124,115 @@ fun MainScreen() {
 
         }
 
+        if (viewModel.showPaymentResultDialog.value) {
+
+            PaymentResultDialog(
+                checkoutResult = viewModel.checkoutData.value,
+                onDismiss = {
+                    viewModel.showPaymentResultDialog.value = false
+                    viewModel.setPaymentStatus(NO_PAYMENT)
+                }
+            )
+
+        }
+
     }
 
+}
+
+@Composable
+private fun PaymentResultDialog(
+    checkoutResult: CheckOut,
+    onDismiss: () -> Unit
+) {
+
+    Dialog(onDismissRequest = onDismiss) {
+
+        Card(
+            elevation = 8.dp,
+            shape = Shapes.medium
+        ) {
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                Text(
+                    text = "Payment Result",
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp)
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Main Data
+                if (checkoutResult.order?.status?.toInt() == PAYMENT_SUCCESS) {
+
+                    AsyncImage(
+                        model = R.drawable.success_anim,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.size(110.dp)
+                    )
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text(text = "Payment was successful!", style = TextStyle(fontSize = 16.sp))
+                    Text(
+                        text = "Purchase Amount: " + stylePrice(
+                            (checkoutResult.order!!.amount).substring(
+                                0,
+                                (checkoutResult.order!!.amount).length - 1
+                            )
+                        )
+                    )
+
+                } else {
+
+                    AsyncImage(
+                        model = R.drawable.fail_anim,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(110.dp)
+                            .padding(top = 6.dp, bottom = 6.dp)
+                    )
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text(text = "Payment was not successful!", style = TextStyle(fontSize = 16.sp))
+                    Text(
+                        text = "Purchase Amount: " + stylePrice(
+                            (checkoutResult.order!!.amount).substring(
+                                0,
+                                (checkoutResult.order.amount).length - 1
+                            )
+                        )
+                    )
+
+                }
+
+                // Ok Button
+                Row(
+                    horizontalArrangement = Arrangement.End,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+
+                    TextButton(onClick = onDismiss) {
+                        Text(text = "ok")
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                }
+            }
+        }
+    }
 }
 
 
