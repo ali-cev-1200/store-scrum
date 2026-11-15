@@ -32,6 +32,7 @@ import com.ali1200.store.util.KEY_CATEGORY_ARG
 import com.ali1200.store.ui.features.main.MainScreen
 import com.ali1200.store.ui.features.product.ProductScreen
 import com.ali1200.store.ui.features.cart.CategoryScreen
+import com.ali1200.store.ui.features.category.CartScreen
 import com.ali1200.store.ui.features.signUp.SignUpScreen
 import com.ali1200.store.ui.features.signIn.SignInScreen
 
@@ -115,7 +116,7 @@ fun DuniBazaarUi() {
         }
 
         composable(MyScreens.CartScreen.route) {
-            NotReadyScreen("Cart")
+            CartScreen()
         }
 
         composable(MyScreens.SignUpScreen.route) {

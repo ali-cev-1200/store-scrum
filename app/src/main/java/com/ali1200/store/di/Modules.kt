@@ -13,6 +13,7 @@ import com.ali1200.store.model.repository.product.ProductRepositoryImpl
 import com.ali1200.store.model.repository.user.UserRepository
 import com.ali1200.store.model.repository.user.UserRepositoryImpl
 import com.ali1200.store.ui.features.cart.CategoryViewModel
+import com.ali1200.store.ui.features.category.CartViewModel
 import com.ali1200.store.ui.features.main.MainViewModel
 import com.ali1200.store.ui.features.product.ProductViewModel
 import com.ali1200.store.ui.features.signIn.SignInViewModel
@@ -38,5 +39,6 @@ val myModules = module {
     viewModel { SignUpViewModel(get()) }
     viewModel { SignInViewModel(get()) }
     viewModel { (isNetConnected: Boolean) -> MainViewModel(get(), get() , isNetConnected) }
+    viewModel { CartViewModel(get() , get()) }
 
 }
