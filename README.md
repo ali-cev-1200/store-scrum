@@ -20,7 +20,7 @@
 | شبکه | Retrofit، OkHttp، Gson |
 | پایگاه داده | Room |
 | تزریق وابستگی | Koin |
-| تست | JUnit 4، MockK، kotlinx-coroutines-test |
+| تست | JUnit 4، MockK، kotlinx-coroutines-test، Compose UI Test، MockWebServer، Espresso-Intents |
 
 ## ساختار پروژه
 
@@ -42,8 +42,13 @@ app/src/main/java/com/ali1200/store/
 
 ```bash
 ./gradlew assembleDebug
-./gradlew testDebugUnitTest
+./gradlew testDebugUnitTest          # یونیت تست
+./gradlew connectedDebugAndroidTest   # تست E2E (شبیه‌ساز باید روشن باشد)
 ```
+
+## اجرای سرور
+
+بک‌اند در پوشهٔ `server/` است. راهنمای اجرای آن روی XAMPP: [server/README.md](server/README.md)
 
 ## مستندات اسکرام
 

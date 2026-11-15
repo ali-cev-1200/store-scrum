@@ -40,7 +40,7 @@ class MainViewModel(
         viewModelScope.launch(coroutineExceptionHandler) {
 
             val result = cartRepository.checkOut(cartRepository.getOrderId())
-            if (result.success!!) {
+            if (result.success == true) {
                 checkoutData.value = result
                 showPaymentResultDialog.value = true
             }
